@@ -19,7 +19,7 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
     await new Promise(resolve => setTimeout(resolve, 100));
 
     const canvas = await html2canvas(element, {
-      scale: 2, // Higher resolution
+      scale: 1.5, // Balanced resolution (reduced from 2 for smaller file size)
       useCORS: true,
       backgroundColor: '#FDFCF7',
       logging: false,
@@ -39,10 +39,10 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
 
     window.scrollTo(0, originalScrollY);
 
-    const imgData = canvas.toDataURL('image/png', 1.0);
+    const imgData = canvas.toDataURL('image/jpeg', 0.85); // JPEG at 85% quality for better compression
     const pdfWidth = canvas.width / 2;
     const pdfHeight = canvas.height / 2;
-    
+
     const pdf = new jsPDF({
       orientation: pdfWidth > pdfHeight ? 'l' : 'p',
       unit: 'px',
@@ -50,7 +50,7 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
       hotfixes: ['px_pt']
     });
 
-    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+    pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
     pdf.save(filename);
   } catch (error) {
     console.error('PDF generation failed:', error);
