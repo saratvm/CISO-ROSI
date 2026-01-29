@@ -1,0 +1,5 @@
+{
+  "name": "CISO ROSI Calculator",
+  "description": "A sophisticated financial modeling platform for CISOs to quantify security investments through standardized financial metrics like ROSI and ALE.",
+  "requestFramePermissions": []
+}
