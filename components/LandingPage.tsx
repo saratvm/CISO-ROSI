@@ -22,19 +22,19 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           <span className="serif-heading text-2xl font-bold tracking-tight text-anthro-text">ROSI</span>
         </div>
         <div className="flex items-center gap-8">
-          <button 
+          <button
             onClick={() => onStart('calculator')}
             className="text-sm font-medium text-anthro-muted hover:text-anthro-text transition-colors"
           >
             Calculator
           </button>
-          <button 
+          <button
             onClick={() => onStart('help')}
             className="text-sm font-medium text-anthro-muted hover:text-anthro-text transition-colors"
           >
             Methodology
           </button>
-          <button 
+          <button
             onClick={() => onStart('calculator')}
             className="bg-anthro-text text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-black transition-all shadow-md active:scale-95"
           >
@@ -50,20 +50,20 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           Enterprise Financial Intelligence
         </div>
         <h1 className="serif-heading text-6xl md:text-8xl font-medium tracking-tight leading-[1.05] text-anthro-text mb-8 italic">
-          Quantify the Value of Security.
+          Quantify the <span className="text-primary">Value</span> of Security.
         </h1>
         <p className="text-xl md:text-2xl text-anthro-muted max-w-2xl mx-auto leading-relaxed mb-12 font-light text-balance">
           Bridge the gap between technical risk and financial reality. Our ROSI platform empowers CISOs to justify investments with data-driven ROI modeling.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button 
+          <button
             onClick={() => onStart('calculator')}
             className="w-full sm:w-auto bg-primary text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-primary-dark transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2 group"
           >
             Start Modeling
             <ArrowRight className="group-hover:translate-x-1 transition-transform" />
           </button>
-          <button 
+          <button
             onClick={() => onStart('help')}
             className="w-full sm:w-auto px-10 py-5 rounded-full text-lg font-semibold text-anthro-muted hover:text-anthro-text transition-all border border-anthro-border bg-white shadow-sm"
           >
