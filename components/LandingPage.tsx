@@ -50,7 +50,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           Enterprise Financial Intelligence
         </div>
         <h1 className="serif-heading text-6xl md:text-8xl font-medium tracking-tight leading-[1.05] text-anthro-text mb-8 italic">
-          Quantify the <span className="text-primary">Value</span> of Security.
+          Quantify the <span className="text-primary bg-primary/10 px-4 py-1 rounded-lg font-bold not-italic">Value</span> of Security.
         </h1>
         <p className="text-xl md:text-2xl text-anthro-muted max-w-2xl mx-auto leading-relaxed mb-12 font-light text-balance">
           Bridge the gap between technical risk and financial reality. Our ROSI platform empowers CISOs to justify investments with data-driven ROI modeling.
