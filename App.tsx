@@ -500,14 +500,6 @@ const App: React.FC = () => {
                 </div>
                 <button className="mt-10 flex items-center gap-2 font-bold text-primary group-hover:translate-x-1 transition-transform">{isExporting ? 'Generating...' : 'Download PDF Report'} <ExternalLink size={18} /></button>
               </div>
-              <div className="bg-anthro-card border border-anthro-border p-10 rounded-3xl flex flex-col justify-between hover:border-primary hover:shadow-2xl transition-all cursor-pointer group active:scale-[0.98]">
-                <div>
-                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all shadow-sm"><FileText size={28} /></div>
-                  <h3 className="serif-heading text-3xl font-medium">CFO Excel Model</h3>
-                  <p className="text-anthro-muted mt-4 leading-relaxed">Dynamic spreadsheet with transparent ALE/ROSI formulas for internal financial auditing.</p>
-                </div>
-                <button className="mt-10 flex items-center gap-2 font-bold text-primary group-hover:translate-x-1 transition-transform">Export Spreadsheet <ExternalLink size={18} /></button>
-              </div>
             </div>
           </div>
         )}
