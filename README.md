@@ -103,3 +103,15 @@ Before you begin, ensure you have the following installed:
 
 2.  **Open in Browser**:
     The terminal will show a local URL (usually `http://localhost:5173` or `http://localhost:3000`). Command-click (Mac) or Ctrl-click (Windows) the link to open it in your browser.
+
+---
+
+## QA & Security Documentation
+
+You'll find two comprehensive audit files in this repository:
+
+- **[QA.md](./QA.md)** - Quality Assurance testing log with 28 test cases
+- **[Security.md](./Security.md)** - Security audit with vulnerability findings and remediation steps
+
+> **Note**: This is a **local-only, client-side application** with no backend, no authentication, and no sensitive data transmission. The QA and Security documentation is included purely for **vibes and giggles** 😎 — because even vibe-coded apps deserve professional documentation. Feel free to peruse if you're curious about the testing methodology or just want to see what a proper audit looks like!
+
