@@ -113,5 +113,5 @@ You'll find two comprehensive audit files in this repository:
 - **[QA.md](./QA.md)** - Quality Assurance testing log with 28 test cases
 - **[Security.md](./Security.md)** - Security audit with vulnerability findings and remediation steps
 
-> **Note**: This is a **local-only, client-side application** with no backend, no authentication, and no sensitive data transmission. The QA and Security documentation is included purely for **vibes and giggles** 😎 — because even vibe-coded apps deserve professional documentation. Feel free to peruse if you're curious about the testing methodology or just want to see what a proper audit looks like!
+> **Note**: This is a **local-only, client-side application** with no backend, no authentication, and no sensitive data transmission. The QA and Security documentation is included purely for **vibes and giggles** 😎 — because even vibe-coded apps deserve professional documentation...
 
