@@ -1,14 +1,14 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  BarChart3, 
-  Layers, 
-  FileText, 
-  HelpCircle, 
-  Plus, 
-  ArrowRight, 
-  Copy, 
-  Trash2, 
+import {
+  BarChart3,
+  Layers,
+  FileText,
+  HelpCircle,
+  Plus,
+  ArrowRight,
+  Copy,
+  Trash2,
   Download,
   ShieldCheck,
   Zap,
@@ -29,6 +29,7 @@ import { exportToPDF } from './services/export';
 import InputSection from './components/InputSection';
 import Visualizations from './components/Visualizations';
 import LandingPage from './components/LandingPage';
+import { exportToFile, importFromFile } from './services/persistence';
 
 const App: React.FC = () => {
   const [isStarted, setIsStarted] = useState<boolean>(false);
@@ -37,7 +38,7 @@ const App: React.FC = () => {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [scenarioName, setScenarioName] = useState<string>('Draft Scenario');
   const [isExporting, setIsExporting] = useState<boolean>(false);
-  
+
   // Export Selection State
   const [showExportModal, setShowExportModal] = useState<boolean>(false);
   const [selectedExportIds, setSelectedExportIds] = useState<string[]>(['draft']);
@@ -88,8 +89,8 @@ const App: React.FC = () => {
     setShowExportModal(false);
     try {
       await new Promise(r => setTimeout(r, 300));
-      const fileName = selectedExportIds.length > 1 
-        ? "Multi_Scenario_ROSI_Report.pdf" 
+      const fileName = selectedExportIds.length > 1
+        ? "Multi_Scenario_ROSI_Report.pdf"
         : `${scenarioName.replace(/\s+/g, '_')}_ROSI_Report.pdf`;
       await exportToPDF('pdf-report-layout', fileName);
     } catch (err) {
@@ -132,7 +133,7 @@ const App: React.FC = () => {
   };
 
   const toggleExportId = (id: string) => {
-    setSelectedExportIds(prev => 
+    setSelectedExportIds(prev =>
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
     );
   };
@@ -160,6 +161,24 @@ const App: React.FC = () => {
     return list;
   }, [selectedExportIds, scenarios, inputs, currentDraftCalculations, scenarioName]);
 
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (window.confirm("Importing will overwrite your current saved scenarios. Do you want to continue?")) {
+      try {
+        const imported = await importFromFile(file);
+        setScenarios(imported);
+        alert("Scenarios imported successfully!");
+      } catch (err) {
+        console.error(err);
+        alert("Failed to import scenarios. Please check the file format.");
+      }
+    }
+    // Reset inputs
+    e.target.value = '';
+  };
+
   if (!isStarted) {
     return <LandingPage onStart={handleStart} />;
   }
@@ -180,42 +199,38 @@ const App: React.FC = () => {
               <p className="text-anthro-muted text-sm leading-relaxed">
                 Choose the security investment scenarios you would like to include in the Board-ready PDF report.
               </p>
-              
+
               <div className="space-y-3 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
                 {/* Draft Option */}
-                <div 
+                <div
                   onClick={() => toggleExportId('draft')}
-                  className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between ${
-                    selectedExportIds.includes('draft') ? 'border-primary bg-primary/5' : 'border-anthro-border hover:border-primary/50'
-                  }`}
+                  className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between ${selectedExportIds.includes('draft') ? 'border-primary bg-primary/5' : 'border-anthro-border hover:border-primary/50'
+                    }`}
                 >
                   <div>
                     <p className="font-bold text-sm">{scenarioName}</p>
                     <p className="text-[10px] text-anthro-muted uppercase tracking-widest mt-0.5">Current Workspace Draft</p>
                   </div>
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
-                    selectedExportIds.includes('draft') ? 'bg-primary border-primary text-white' : 'border-anthro-border'
-                  }`}>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${selectedExportIds.includes('draft') ? 'bg-primary border-primary text-white' : 'border-anthro-border'
+                    }`}>
                     {selectedExportIds.includes('draft') && <Check size={14} />}
                   </div>
                 </div>
 
                 {/* Saved Scenarios */}
                 {scenarios.map(s => (
-                  <div 
+                  <div
                     key={s.id}
                     onClick={() => toggleExportId(s.id)}
-                    className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between ${
-                      selectedExportIds.includes(s.id) ? 'border-primary bg-primary/5' : 'border-anthro-border hover:border-primary/50'
-                    }`}
+                    className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between ${selectedExportIds.includes(s.id) ? 'border-primary bg-primary/5' : 'border-anthro-border hover:border-primary/50'
+                      }`}
                   >
                     <div>
                       <p className="font-bold text-sm">{s.name}</p>
                       <p className="text-[10px] text-anthro-muted uppercase tracking-widest mt-0.5">Saved {new Date(s.createdAt).toLocaleDateString()}</p>
                     </div>
-                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
-                      selectedExportIds.includes(s.id) ? 'bg-primary border-primary text-white' : 'border-anthro-border'
-                    }`}>
+                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${selectedExportIds.includes(s.id) ? 'bg-primary border-primary text-white' : 'border-anthro-border'
+                      }`}>
                       {selectedExportIds.includes(s.id) && <Check size={14} />}
                     </div>
                   </div>
@@ -223,13 +238,13 @@ const App: React.FC = () => {
               </div>
 
               <div className="flex gap-4 pt-4">
-                <button 
+                <button
                   onClick={() => setShowExportModal(false)}
                   className="flex-1 px-6 py-3 rounded-full border border-anthro-border font-bold text-anthro-muted hover:bg-anthro-bg transition-all"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   disabled={selectedExportIds.length === 0}
                   onClick={handleFinalExport}
                   className="flex-1 bg-primary text-white px-6 py-3 rounded-full font-bold shadow-lg shadow-primary/20 hover:bg-primary-dark transition-all disabled:opacity-50"
@@ -245,13 +260,13 @@ const App: React.FC = () => {
       {/* Refined Sticky Header */}
       <header className="sticky top-0 z-50 bg-anthro-bg/80 backdrop-blur-md border-b border-anthro-border">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div 
+          <div
             className="flex items-center gap-3 cursor-pointer group"
             onClick={() => setIsStarted(false)}
           >
             <div className="relative">
-               <div className="absolute -inset-1 bg-primary/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"></div>
-               <div className="relative w-10 h-10 bg-anthro-text rounded-lg flex items-center justify-center text-primary shadow-sm border border-primary/20">
+              <div className="absolute -inset-1 bg-primary/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"></div>
+              <div className="relative w-10 h-10 bg-anthro-text rounded-lg flex items-center justify-center text-primary shadow-sm border border-primary/20">
                 <ShieldCheck size={22} strokeWidth={2} />
               </div>
             </div>
@@ -260,7 +275,7 @@ const App: React.FC = () => {
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-anthro-muted">Analytics</span>
             </div>
           </div>
-          
+
           <nav className="hidden md:flex items-center gap-10">
             {[
               { id: 'calculator', label: 'Calculator' },
@@ -271,18 +286,17 @@ const App: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as ViewTab)}
-                className={`flex items-center gap-2 text-sm font-semibold tracking-tight transition-all pb-1 border-b-2 ${
-                  activeTab === tab.id 
-                  ? 'text-anthro-text border-primary' 
-                  : 'text-anthro-muted border-transparent hover:text-anthro-text hover:border-anthro-border'
-                }`}
+                className={`flex items-center gap-2 text-sm font-semibold tracking-tight transition-all pb-1 border-b-2 ${activeTab === tab.id
+                    ? 'text-anthro-text border-primary'
+                    : 'text-anthro-muted border-transparent hover:text-anthro-text hover:border-anthro-border'
+                  }`}
               >
                 {tab.label}
               </button>
             ))}
           </nav>
 
-          <button 
+          <button
             disabled={isExporting}
             onClick={startExportProcess}
             className="bg-primary hover:bg-primary-dark disabled:bg-primary/50 text-white px-6 py-2 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-2 active:scale-95"
@@ -301,7 +315,7 @@ const App: React.FC = () => {
               <div className="bg-anthro-card border border-anthro-border p-6 rounded-2xl shadow-sm">
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="serif-heading text-3xl font-medium italic">Financial Modeling</h2>
-                  <input 
+                  <input
                     className="text-sm px-2 py-1 bg-anthro-bg rounded-md border border-transparent focus:border-primary focus:bg-white outline-none transition-all w-40"
                     value={scenarioName}
                     onChange={(e) => setScenarioName(e.target.value)}
@@ -309,7 +323,7 @@ const App: React.FC = () => {
                   />
                 </div>
                 <InputSection inputs={inputs} setInputs={setInputs} />
-                <button 
+                <button
                   onClick={saveScenario}
                   className="w-full mt-6 bg-anthro-text text-white py-4 rounded-xl font-bold hover:bg-black transition-all flex items-center justify-center gap-2 group shadow-lg active:scale-[0.98]"
                 >
@@ -325,7 +339,7 @@ const App: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {EXAMPLE_SCENARIOS.map((ex, i) => (
-                    <button 
+                    <button
                       key={i}
                       onClick={() => loadExample(ex)}
                       className="p-4 bg-anthro-card border border-anthro-border rounded-xl text-left hover:border-primary/50 transition-all flex items-start gap-3 group shadow-sm"
@@ -393,6 +407,32 @@ const App: React.FC = () => {
                 Return to Modeling <ArrowRight size={16} />
               </button>
             </div>
+
+            <div className="flex gap-4">
+              <button
+                onClick={() => exportToFile(scenarios)}
+                disabled={scenarios.length === 0}
+                className="flex-1 border border-anthro-border bg-white text-anthro-text py-4 rounded-xl font-bold hover:bg-anthro-bg transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+              >
+                <Download size={18} />
+                Export Workspace
+              </button>
+              <div className="flex-1 relative">
+                <input
+                  type="file"
+                  accept=".json"
+                  onChange={handleImport}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
+                <button
+                  className="w-full h-full border border-anthro-border bg-white text-anthro-text py-4 rounded-xl font-bold hover:bg-anthro-bg transition-all flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <TrendingUp size={18} className="rotate-180" /> {/* Using TrendingUp rotated as a proxy for 'Upload' / Import icon if Upload is not available */}
+                  Import Workspace
+                </button>
+              </div>
+            </div>
+
             {scenarios.length === 0 ? (
               <div className="py-24 flex flex-col items-center justify-center border-2 border-dashed border-anthro-border rounded-3xl text-anthro-muted bg-white/50">
                 <Layers size={48} className="mb-4 opacity-10" />
@@ -427,12 +467,12 @@ const App: React.FC = () => {
                       </div>
                     </div>
                     <div className="mt-8 pt-6 border-t border-anthro-border">
-                       <div className="flex items-center justify-between">
-                         <span className="text-[10px] font-medium text-anthro-muted italic">{new Date(s.createdAt).toLocaleDateString()}</span>
-                         <button onClick={() => {setInputs(s.inputs); setScenarioName(s.name); setActiveTab('calculator');}} className="text-xs font-bold text-primary flex items-center gap-1 group/btn">
-                           Analyze <ChevronRight size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />
-                         </button>
-                       </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-medium text-anthro-muted italic">{new Date(s.createdAt).toLocaleDateString()}</span>
+                        <button onClick={() => { setInputs(s.inputs); setScenarioName(s.name); setActiveTab('calculator'); }} className="text-xs font-bold text-primary flex items-center gap-1 group/btn">
+                          Analyze <ChevronRight size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -498,10 +538,10 @@ const App: React.FC = () => {
                 <div className="space-y-4 relative z-10">
                   <p className="text-sm font-light text-anthro-border/70 mb-4">Our methodology adheres to the NIST and FAIR standards for quantitative risk assessment.</p>
                   <code className="block text-sm font-mono p-6 bg-white/5 rounded-2xl leading-loose border border-white/10">
-                    SLE = Asset Value × Exposure Factor<br/>
-                    ALE_initial = SLE × ARO<br/>
-                    Risk Reduction = ALE_initial × Mitigation %<br/>
-                    Amortized Cost = Total Cost / Lifespan<br/>
+                    SLE = Asset Value × Exposure Factor<br />
+                    ALE_initial = SLE × ARO<br />
+                    Risk Reduction = ALE_initial × Mitigation %<br />
+                    Amortized Cost = Total Cost / Lifespan<br />
                     ROSI = ((Risk Reduction - Amortized Cost) / Amortized Cost) × 100
                   </code>
                 </div>
@@ -515,103 +555,103 @@ const App: React.FC = () => {
       <div id="pdf-report-layout" className="fixed top-[-9999px] left-[-9999px] w-[1100px] bg-anthro-bg p-0 space-y-0 text-anthro-text">
         {exportScenarios.map((s, idx) => (
           <div key={idx} className={`p-12 space-y-12 ${idx > 0 ? 'pt-24 border-t-2 border-anthro-border' : ''}`}>
-             <div className="flex justify-between items-start border-b border-anthro-border pb-8">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                     <div className="w-10 h-10 bg-anthro-text rounded-lg flex items-center justify-center text-primary border border-primary/20">
-                        <ShieldCheck size={24} />
-                     </div>
-                     <h1 className="serif-heading text-4xl font-bold tracking-tight">ROSI ANALYTICS</h1>
+            <div className="flex justify-between items-start border-b border-anthro-border pb-8">
+              <div className="space-y-1">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-anthro-text rounded-lg flex items-center justify-center text-primary border border-primary/20">
+                    <ShieldCheck size={24} />
                   </div>
-                  <p className="text-anthro-muted font-bold text-xs tracking-widest uppercase">EXECUTIVE RISK REDUCTION REPORT</p>
+                  <h1 className="serif-heading text-4xl font-bold tracking-tight">ROSI ANALYTICS</h1>
                 </div>
+                <p className="text-anthro-muted font-bold text-xs tracking-widest uppercase">EXECUTIVE RISK REDUCTION REPORT</p>
+              </div>
+              <div className="text-right">
+                <p className="text-xl font-serif italic text-anthro-muted">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-primary-dark mt-1">Scenario Analysis {idx + 1} of {exportScenarios.length}</p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary-dark text-xs font-bold uppercase tracking-widest">
+                INVESTMENT PROPOSAL: {s.name.toUpperCase()}
+              </div>
+              <h2 className="serif-heading text-6xl italic leading-tight">Quantifying Security Investment Return</h2>
+              <div className="bg-anthro-card border border-anthro-border p-8 rounded-3xl shadow-sm border-l-8 border-l-primary">
+                <h3 className="text-sm font-bold uppercase tracking-widest text-anthro-muted mb-4">Executive Summary</h3>
+                <p className="text-2xl font-light leading-relaxed italic text-anthro-text">
+                  "{getExecutiveSummary(s.name, s.calculations)}"
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-6">
+              <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
+                <div className="flex items-center gap-2 text-primary mb-2"><DollarSign size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Asset Value</span></div>
+                <p className="text-2xl font-serif font-bold">{formatCurrency(s.inputs.assetValue)}</p>
+              </div>
+              <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
+                <div className="flex items-center gap-2 text-primary mb-2"><TrendingUp size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">ROSI Percentage</span></div>
+                <p className="text-2xl font-serif font-bold text-primary">{s.calculations.rosi.toFixed(1)}%</p>
+              </div>
+              <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
+                <div className="flex items-center gap-2 text-primary mb-2"><Calendar size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Payback Window</span></div>
+                <p className="text-2xl font-serif font-bold">{s.calculations.breakEvenMonths.toFixed(1)} Mo</p>
+              </div>
+              <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
+                <div className="flex items-center gap-2 text-primary mb-2"><BarChart size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Risk Reduced</span></div>
+                <p className="text-2xl font-serif font-bold">{formatCurrency(s.calculations.riskReduction)}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <div className="bg-white border border-anthro-border p-8 rounded-3xl h-full shadow-sm">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-anthro-muted mb-6">Financial Comparison</h3>
+                  <div className="space-y-4">
+                    <div className="flex justify-between py-3 border-b border-anthro-border">
+                      <span className="text-sm">Annualized Loss Expectancy (Initial)</span>
+                      <span className="font-bold font-mono">{formatCurrency(s.calculations.aleCurrent)}</span>
+                    </div>
+                    <div className="flex justify-between py-3 border-b border-anthro-border">
+                      <span className="text-sm">Annualized Loss Expectancy (Mitigated)</span>
+                      <span className="font-bold font-mono">{formatCurrency(s.calculations.aleMitigated)}</span>
+                    </div>
+                    <div className="flex justify-between py-3 border-b border-anthro-border">
+                      <span className="text-sm">Annual Risk Reduction Value</span>
+                      <span className="font-bold font-mono text-primary">+{formatCurrency(s.calculations.riskReduction)}</span>
+                    </div>
+                    <div className="flex justify-between py-3 border-b border-anthro-border">
+                      <span className="text-sm">Amortized Solution Cost</span>
+                      <span className="font-bold font-mono text-red-500">-{formatCurrency(s.calculations.amortizedCost)}</span>
+                    </div>
+                    <div className="flex justify-between py-3 font-bold text-lg pt-4">
+                      <span>Net Annual Strategic Benefit</span>
+                      <span className="font-mono text-primary">{formatCurrency(s.calculations.netAnnualBenefit)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-6">
+                <Visualizations calculations={s.calculations} isExporting={true} />
+              </div>
+            </div>
+
+            <div className="pt-12 border-t border-anthro-border grid grid-cols-3 gap-8">
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Methodology</p>
+                <p className="text-[10px] leading-relaxed text-anthro-muted italic">Calculations follow NIST 800-30 and FAIR standards for quantitative financial risk assessment.</p>
+              </div>
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Assumptions</p>
+                <p className="text-[10px] leading-relaxed text-anthro-muted italic">Asset valuation and threat frequency are based on industry benchmarks and internal audit data.</p>
+              </div>
+              <div className="text-right flex items-end justify-end">
                 <div className="text-right">
-                   <p className="text-xl font-serif italic text-anthro-muted">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                   <p className="text-xs font-bold uppercase tracking-widest text-primary-dark mt-1">Scenario Analysis {idx + 1} of {exportScenarios.length}</p>
+                  <div className="w-24 h-px bg-anthro-muted ml-auto mb-2"></div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest">Authorized Representative</p>
                 </div>
-             </div>
-
-             <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary-dark text-xs font-bold uppercase tracking-widest">
-                  INVESTMENT PROPOSAL: {s.name.toUpperCase()}
-                </div>
-                <h2 className="serif-heading text-6xl italic leading-tight">Quantifying Security Investment Return</h2>
-                <div className="bg-anthro-card border border-anthro-border p-8 rounded-3xl shadow-sm border-l-8 border-l-primary">
-                   <h3 className="text-sm font-bold uppercase tracking-widest text-anthro-muted mb-4">Executive Summary</h3>
-                   <p className="text-2xl font-light leading-relaxed italic text-anthro-text">
-                     "{getExecutiveSummary(s.name, s.calculations)}"
-                   </p>
-                </div>
-             </div>
-
-             <div className="grid grid-cols-4 gap-6">
-                <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
-                   <div className="flex items-center gap-2 text-primary mb-2"><DollarSign size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Asset Value</span></div>
-                   <p className="text-2xl font-serif font-bold">{formatCurrency(s.inputs.assetValue)}</p>
-                </div>
-                <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
-                   <div className="flex items-center gap-2 text-primary mb-2"><TrendingUp size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">ROSI Percentage</span></div>
-                   <p className="text-2xl font-serif font-bold text-primary">{s.calculations.rosi.toFixed(1)}%</p>
-                </div>
-                <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
-                   <div className="flex items-center gap-2 text-primary mb-2"><Calendar size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Payback Window</span></div>
-                   <p className="text-2xl font-serif font-bold">{s.calculations.breakEvenMonths.toFixed(1)} Mo</p>
-                </div>
-                <div className="bg-white border border-anthro-border p-6 rounded-2xl shadow-sm">
-                   <div className="flex items-center gap-2 text-primary mb-2"><BarChart size={16} /><span className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Risk Reduced</span></div>
-                   <p className="text-2xl font-serif font-bold">{formatCurrency(s.calculations.riskReduction)}</p>
-                </div>
-             </div>
-
-             <div className="grid grid-cols-2 gap-8">
-                <div className="space-y-6">
-                   <div className="bg-white border border-anthro-border p-8 rounded-3xl h-full shadow-sm">
-                      <h3 className="text-xs font-bold uppercase tracking-widest text-anthro-muted mb-6">Financial Comparison</h3>
-                      <div className="space-y-4">
-                         <div className="flex justify-between py-3 border-b border-anthro-border">
-                            <span className="text-sm">Annualized Loss Expectancy (Initial)</span>
-                            <span className="font-bold font-mono">{formatCurrency(s.calculations.aleCurrent)}</span>
-                         </div>
-                         <div className="flex justify-between py-3 border-b border-anthro-border">
-                            <span className="text-sm">Annualized Loss Expectancy (Mitigated)</span>
-                            <span className="font-bold font-mono">{formatCurrency(s.calculations.aleMitigated)}</span>
-                         </div>
-                         <div className="flex justify-between py-3 border-b border-anthro-border">
-                            <span className="text-sm">Annual Risk Reduction Value</span>
-                            <span className="font-bold font-mono text-primary">+{formatCurrency(s.calculations.riskReduction)}</span>
-                         </div>
-                         <div className="flex justify-between py-3 border-b border-anthro-border">
-                            <span className="text-sm">Amortized Solution Cost</span>
-                            <span className="font-bold font-mono text-red-500">-{formatCurrency(s.calculations.amortizedCost)}</span>
-                         </div>
-                         <div className="flex justify-between py-3 font-bold text-lg pt-4">
-                            <span>Net Annual Strategic Benefit</span>
-                            <span className="font-mono text-primary">{formatCurrency(s.calculations.netAnnualBenefit)}</span>
-                         </div>
-                      </div>
-                   </div>
-                </div>
-                <div className="space-y-6">
-                   <Visualizations calculations={s.calculations} isExporting={true} />
-                </div>
-             </div>
-
-             <div className="pt-12 border-t border-anthro-border grid grid-cols-3 gap-8">
-                <div className="space-y-2">
-                   <p className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Methodology</p>
-                   <p className="text-[10px] leading-relaxed text-anthro-muted italic">Calculations follow NIST 800-30 and FAIR standards for quantitative financial risk assessment.</p>
-                </div>
-                <div className="space-y-2">
-                   <p className="text-[10px] font-bold uppercase tracking-widest text-anthro-muted">Assumptions</p>
-                   <p className="text-[10px] leading-relaxed text-anthro-muted italic">Asset valuation and threat frequency are based on industry benchmarks and internal audit data.</p>
-                </div>
-                <div className="text-right flex items-end justify-end">
-                   <div className="text-right">
-                      <div className="w-24 h-px bg-anthro-muted ml-auto mb-2"></div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest">Authorized Representative</p>
-                   </div>
-                </div>
-             </div>
+              </div>
+            </div>
           </div>
         ))}
       </div>

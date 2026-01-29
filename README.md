@@ -49,6 +49,22 @@ A transparent reference for the financial logic used in the application. It brea
 <img width="800" alt="Methodology and Help" src="./assets/help.png" />
 </div>
 
+## Data Persistence & Security (Ironclad Hybrid Model)
+
+This application runs entirely in your browser (client-side), meaning **no data is ever sent to a cloud server**. To balance convenience with security, we use a hybrid persistence model:
+
+1.  **Auto-Save (Browser Storage)**:
+    *   Your work is automatically saved to your browser's local storage.
+    *   **Risk**: This data can be wiped if you clear your browser history/cache or open the app in Incognito mode.
+2.  **Manual Backup (JSON Export)**:
+    *   For long-term storage or to move data between computers, use the **Export Workspace** button in the *Scenarios* tab.
+    *   This downloads a `.json` file containing all your scenarios.
+    *   **Recommendation**: Always export your workspace after a critical session to ensure you have a physical backup file.
+
+<div align="center">
+<img width="800" alt="Persistence UI - Import/Export" src="./assets/persistence.png" />
+</div>
+
 ---
 
 ## How to Run This Locally
