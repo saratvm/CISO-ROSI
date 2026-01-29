@@ -45,9 +45,9 @@ A transparent reference for the financial logic used in the application. It brea
 <img width="800" alt="Methodology and Help" src="./assets/help.png" />
 </div>
 
-## Data Persistence & Security (Ironclad Hybrid Model)
+## Data Persistence
 
-This application runs entirely in your browser (client-side), meaning **no data is ever sent to a cloud server**. To balance convenience with security, we use a hybrid persistence model:
+This application runs entirely in your browser (client-side), meaning **no data is ever sent to a cloud server**.
 
 1.  **Auto-Save (Browser Storage)**:
     *   Your work is automatically saved to your browser's local storage.
