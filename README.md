@@ -1,5 +1,7 @@
 > [!WARNING]
-> **Disclaimer**: This is a vibe coded app. Enjoy it but expect mistakes. This tool is for educational and illustrative purposes only and should not be used as the sole basis for financial decisions.
+> **Disclaimer**: This app was built on blood, sweat and **_VIBES_**. Expect mistakes. This tool is for illustrative purposes only and should not be used as the sole basis for financial decisions.
+>
+> _**Feel free to Fork & Vibe**_
 > 
 # CISO ROSI Calculator
 
