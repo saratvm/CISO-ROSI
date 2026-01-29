@@ -1,25 +1,53 @@
 # CISO ROSI Calculator
 
 <div align="center">
-<img width="1200" alt="CISO ROSI Calculator Screenshot" src="./assets/screenshot.png" />
+<img width="1200" alt="CISO ROSI Calculator Screenshot" src="./assets/landing.png" />
 </div>
 
-## What is ROSI?
-**Return on Security Investment (ROSI)** is a quantitative metric used to measure the return on investment for cybersecurity measures. It helps Chief Information Security Officers (CISOs) and security leaders communicate the financial value of security initiatives to stakeholders by estimating the cost aversion achieved through risk mitigation.
+## Project Overview
+**Return on Security Investment (ROSI)** is a quantitative metric used to measure the financial efficiency of cybersecurity measures. This application helps Chief Information Security Officers (CISOs) and security leaders communicate the value of security initiatives to specialized stakeholders by estimating cost aversion achieved through risk mitigation.
 
-The formula typically involves:
-- **ALE (Annualized Loss Expectancy)**: Expected monetary loss from a risk.
-- **Mitigation Rate**: The percentage of risk reduced by the solution.
-- **Cost of Solution**: The investment required for the security measure.
-
-## Output
-This calculator provides:
-- A visual estimation of potential ROI based on various inputs.
-- A PDF report that can be downloaded for presentations.
-- Metrics including Net Benefit and ROSI percentage.
+The platform relies on industry-standard formulas (ALE, SLE, ARO) to bridge the gap between technical risk and financial reality.
 
 > [!WARNING]
 > **Disclaimer**: This is a vibe coded app. Enjoy it but expect mistakes. This tool is for educational and illustrative purposes only and should not be used as the sole basis for financial decisions.
+
+---
+
+## Application Walkthrough
+
+### Landing Page
+The entry point to the application, providing a high-level overview of the ROSI methodology and its value proposition for enterprise risk management.
+<div align="center">
+<img width="800" alt="Landing Page" src="./assets/landing.png" />
+</div>
+
+### Calculator
+This is the core workspace where financial risk modeling is performed. You can input asset values, exposure factors, and mitigation rates to calculate the Annualized Loss Expectancy (ALE) and ROSI.
+*   **Note**: The "Draft Scenario" text at the top left is editable, allowing you to name each calculation specific to the security control you are modeling.
+<div align="center">
+<img width="800" alt="Calculator Interface" src="./assets/calculator.png" />
+</div>
+
+### Scenario Management
+Compare potential investments side-by-side. This view visualizes the variance across your proposed security strategies, helping identify the most cost-effective path.
+*   **Capacity**: You can save and compare up to 5 distinct scenarios.
+<div align="center">
+<img width="800" alt="Scenario Comparison" src="./assets/scenarios.png" />
+</div>
+
+### Reports
+Generate high-fidelity documentation to support your strategic roadmap.
+*   **Note**: The reporting function is currently rudimentary and primarily outputs a stylized screenshot/PDF of the current state.
+<div align="center">
+<img width="800" alt="Reporting Interface" src="./assets/reports.png" />
+</div>
+
+### Methodology (Help)
+A transparent reference for the financial logic used in the application. It breaks down the formulas for ALE, SLE, and ROSI so you can explain the math to stakeholders with confidence.
+<div align="center">
+<img width="800" alt="Methodology and Help" src="./assets/help.png" />
+</div>
 
 ---
 
@@ -39,13 +67,13 @@ Before you begin, ensure you have the following installed:
 
 ### Installation
 
-1.  **Clone or Download the Project**:
-    If you have the files locally, open the folder in your code editor.
+1.  **Clone the Repository**:
+    ```bash
+    git clone https://github.com/saratvm/CISO-ROSI.git
+    cd CISO-ROSI
+    ```
 
-2.  **Open a Terminal**:
-    In VS Code, you can open a terminal by going to `Terminal > New Terminal`.
-
-3.  **Install Dependencies**:
+2.  **Install Dependencies**:
     Run the following command to install all necessary libraries:
     ```bash
     npm install
@@ -61,5 +89,3 @@ Before you begin, ensure you have the following installed:
 
 2.  **Open in Browser**:
     The terminal will show a local URL (usually `http://localhost:5173` or `http://localhost:3000`). Command-click (Mac) or Ctrl-click (Windows) the link to open it in your browser.
-
-Enjoy using the CISO ROSI Calculator!
