@@ -489,7 +489,7 @@ const App: React.FC = () => {
               <h2 className="serif-heading text-6xl italic">Executive Intelligence</h2>
               <p className="text-xl text-anthro-muted max-w-2xl mx-auto font-light leading-relaxed">Generate high-fidelity, financial documentation to support your strategic security roadmap.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+            <div className="max-w-xl mx-auto pt-6">
               <div onClick={startExportProcess} className="bg-anthro-card border border-anthro-border p-10 rounded-3xl flex flex-col justify-between hover:border-primary hover:shadow-2xl transition-all cursor-pointer group active:scale-[0.98]">
                 <div>
                   <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
