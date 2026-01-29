@@ -1,5 +1,9 @@
 # CISO ROSI Calculator
 
+<div align="center">
+<img width="1200" alt="CISO ROSI Calculator Screenshot" src="./assets/screenshot.png" />
+</div>
+
 ## What is ROSI?
 **Return on Security Investment (ROSI)** is a quantitative metric used to measure the return on investment for cybersecurity measures. It helps Chief Information Security Officers (CISOs) and security leaders communicate the financial value of security initiatives to stakeholders by estimating the cost aversion achieved through risk mitigation.
 
