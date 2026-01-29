@@ -21,13 +21,27 @@ export const importFromFile = (file: File): Promise<Scenario[]> => {
       try {
         console.log("File read successfully. Parsing JSON...");
         const json = JSON.parse(e.target?.result as string);
-        console.log("Parsed JSON:", json);
-        if (!Array.isArray(json)) {
-          console.error("Import failed: Not an array");
-          throw new Error("Invalid file format: Expected an array of scenarios.");
+        let scenarios: any[] = [];
+
+        if (Array.isArray(json)) {
+          scenarios = json;
+        } else if (typeof json === 'object' && json !== null && Array.isArray((json as any).scenarios)) {
+          scenarios = (json as any).scenarios;
+        } else {
+          console.error("Import failed: JSON is not an array or {scenarios: []}");
+          throw new Error("Invalid format. Expected JSON array of scenarios.");
         }
-        // Basic validation could be added here
-        resolve(json as Scenario[]);
+
+        // Validate basic structure of the first item to ensure it looks like a scenario
+        if (scenarios.length > 0) {
+          const sample = scenarios[0];
+          if (!sample.id || !sample.name || !sample.inputs) {
+            console.error("Import validation failed: Missing required fields (id, name, inputs)");
+            throw new Error("Invalid scenario data. Missing required fields.");
+          }
+        }
+
+        resolve(scenarios as Scenario[]);
       } catch (err) {
         console.error("Error parsing/validating JSON:", err);
         reject(err);
