@@ -19,17 +19,24 @@ export const importFromFile = (file: File): Promise<Scenario[]> => {
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
+        console.log("File read successfully. Parsing JSON...");
         const json = JSON.parse(e.target?.result as string);
+        console.log("Parsed JSON:", json);
         if (!Array.isArray(json)) {
+          console.error("Import failed: Not an array");
           throw new Error("Invalid file format: Expected an array of scenarios.");
         }
         // Basic validation could be added here
         resolve(json as Scenario[]);
       } catch (err) {
+        console.error("Error parsing/validating JSON:", err);
         reject(err);
       }
     };
-    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.onerror = () => {
+      console.error("FileReader error");
+      reject(new Error("Failed to read file"));
+    };
     reader.readAsText(file);
   });
 };

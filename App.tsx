@@ -167,9 +167,11 @@ const App: React.FC = () => {
 
     if (window.confirm("Importing will overwrite your current saved scenarios. Do you want to continue?")) {
       try {
+        console.log("Starting import process...");
         const imported = await importFromFile(file);
+        console.log("Imported Scenarios:", imported);
         setScenarios(imported);
-        alert("Scenarios imported successfully!");
+        alert(`Successfully imported ${imported.length} scenarios!`);
       } catch (err) {
         console.error(err);
         alert("Failed to import scenarios. Please check the file format.");
@@ -287,8 +289,8 @@ const App: React.FC = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as ViewTab)}
                 className={`flex items-center gap-2 text-sm font-semibold tracking-tight transition-all pb-1 border-b-2 ${activeTab === tab.id
-                    ? 'text-anthro-text border-primary'
-                    : 'text-anthro-muted border-transparent hover:text-anthro-text hover:border-anthro-border'
+                  ? 'text-anthro-text border-primary'
+                  : 'text-anthro-muted border-transparent hover:text-anthro-text hover:border-anthro-border'
                   }`}
               >
                 {tab.label}
