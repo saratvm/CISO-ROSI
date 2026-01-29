@@ -2,9 +2,9 @@ import { Scenario } from '../types';
 
 export const exportToFile = (scenarios: Scenario[]) => {
   const dataStr = JSON.stringify(scenarios, null, 2);
-  const blob = new Blob([dataStr], { type: 'application/json' });
+  const blob = new Blob([dataStr], { type: 'application/octet-stream' });
   const url = URL.createObjectURL(blob);
-  
+
   const link = document.createElement('a');
   link.href = url;
   link.download = `rosi_workspace_${new Date().toISOString().split('T')[0]}.json`;
