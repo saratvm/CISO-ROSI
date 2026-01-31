@@ -1,14 +1,13 @@
-
 import { ScenarioInputs, ScenarioCalculations } from '../types';
 
 export const calculateMetrics = (inputs: ScenarioInputs): ScenarioCalculations => {
-  const { 
-    assetValue, 
-    exposureFactor, 
-    aro, 
-    solutionCost, 
-    mitigationEffectiveness, 
-    solutionLifespan 
+  const {
+    assetValue,
+    exposureFactor,
+    aro,
+    solutionCost,
+    mitigationEffectiveness,
+    solutionLifespan,
   } = inputs;
 
   // Single Loss Expectancy (SLE) = Asset Value × Exposure Factor

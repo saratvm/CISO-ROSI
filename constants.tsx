@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Shield, Database, UserCheck, Cloud } from 'lucide-react';
 import { ScenarioInputs } from './types';
@@ -23,7 +22,7 @@ export const EXAMPLE_SCENARIOS = [
       solutionCost: 100000,
       mitigationEffectiveness: 0.6,
       solutionLifespan: 3,
-    }
+    },
   },
   {
     name: 'Customer Database Security',
@@ -35,7 +34,7 @@ export const EXAMPLE_SCENARIOS = [
       solutionCost: 250000,
       mitigationEffectiveness: 0.9,
       solutionLifespan: 5,
-    }
+    },
   },
   {
     name: 'Security Awareness Training',
@@ -47,7 +46,7 @@ export const EXAMPLE_SCENARIOS = [
       solutionCost: 15000,
       mitigationEffectiveness: 0.4,
       solutionLifespan: 1,
-    }
+    },
   },
   {
     name: 'Cloud SIEM Deployment',
@@ -59,6 +58,6 @@ export const EXAMPLE_SCENARIOS = [
       solutionCost: 75000,
       mitigationEffectiveness: 0.7,
       solutionLifespan: 3,
-    }
-  }
+    },
+  },
 ];

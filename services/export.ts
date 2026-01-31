@@ -1,4 +1,3 @@
-
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 
@@ -10,13 +9,13 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
   }
 
   try {
-    // We create a clone or use the element directly. 
+    // We create a clone or use the element directly.
     // For best results, we ensure the element is visible and scrolled to top.
     const originalScrollY = window.scrollY;
     window.scrollTo(0, 0);
 
     // Give a small timeout to ensure the UI is stable and any export-specific styles are applied
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
 
     const canvas = await html2canvas(element, {
       scale: 1.5, // Balanced resolution (reduced from 2 for smaller file size)
@@ -34,7 +33,7 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
           clonedElement.style.padding = '40px';
           clonedElement.style.width = '1200px'; // Force a standard width for the report
         }
-      }
+      },
     });
 
     window.scrollTo(0, originalScrollY);
@@ -47,7 +46,7 @@ export const exportToPDF = async (elementId: string, filename: string = 'ROSI_Re
       orientation: pdfWidth > pdfHeight ? 'l' : 'p',
       unit: 'px',
       format: [pdfWidth, pdfHeight],
-      hotfixes: ['px_pt']
+      hotfixes: ['px_pt'],
     });
 
     pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);

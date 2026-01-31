@@ -1,4 +1,3 @@
-
 export interface ScenarioInputs {
   assetValue: number;
   exposureFactor: number; // 0-1

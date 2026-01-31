@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { ArrowRight, ShieldCheck, TrendingUp, BarChart3, FileText, Zap } from 'lucide-react';
 import { ViewTab } from '../types';
@@ -19,7 +18,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               <ShieldCheck size={22} strokeWidth={2.5} />
             </div>
           </div>
-          <span className="serif-heading text-2xl font-bold tracking-tight text-anthro-text">ROSI</span>
+          <span className="serif-heading text-2xl font-bold tracking-tight text-anthro-text">
+            ROSI
+          </span>
         </div>
         <div className="flex items-center gap-8">
           <button
@@ -53,7 +54,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           Quantify the <span className="text-primary">Value</span> of Security.
         </h1>
         <p className="text-xl md:text-2xl text-anthro-muted max-w-2xl mx-auto leading-relaxed mb-12 font-light text-balance">
-          Bridge the gap between technical risk and financial reality. Our ROSI platform empowers CISOs to justify investments with data-driven ROI modeling.
+          Bridge the gap between technical risk and financial reality. Our ROSI platform empowers
+          CISOs to justify investments with data-driven ROI modeling.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
@@ -81,21 +83,30 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
                 <TrendingUp size={24} />
               </div>
               <h3 className="serif-heading text-2xl font-bold">Standardized ROI</h3>
-              <p className="text-anthro-muted leading-relaxed">Built on industry-standard ALE and SLE formulas, translating risk into the language of the Board and CFO.</p>
+              <p className="text-anthro-muted leading-relaxed">
+                Built on industry-standard ALE and SLE formulas, translating risk into the language
+                of the Board and CFO.
+              </p>
             </div>
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                 <FileText size={24} />
               </div>
               <h3 className="serif-heading text-2xl font-bold">Executive Reporting</h3>
-              <p className="text-anthro-muted leading-relaxed">Instantly generate professional, financial reports designed for security leadership presentations and budgetary reviews.</p>
+              <p className="text-anthro-muted leading-relaxed">
+                Instantly generate professional, financial reports designed for security leadership
+                presentations and budgetary reviews.
+              </p>
             </div>
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                 <BarChart3 size={24} />
               </div>
               <h3 className="serif-heading text-2xl font-bold">Scenario Modeling</h3>
-              <p className="text-anthro-muted leading-relaxed">Compare up to 5 investment strategies side-by-side to find the most cost-effective risk reduction for your organization.</p>
+              <p className="text-anthro-muted leading-relaxed">
+                Compare up to 5 investment strategies side-by-side to find the most cost-effective
+                risk reduction for your organization.
+              </p>
             </div>
           </div>
         </div>
